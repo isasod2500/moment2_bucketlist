@@ -3,8 +3,8 @@ require_once __DIR__ . "/config.php";
 
 $pages = array(
     "index.php" => "Start",
+    "bucketlist.php" => "Bucketlist",
     "ai.php" => "AI",
-    "bucketlist.php" => "Bucketlist"
 );
 
 

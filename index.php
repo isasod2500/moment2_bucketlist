@@ -16,9 +16,9 @@ $result = $db->query($sql);
 $randomItem = $result->fetch_assoc();
 ?>
 
-<h1>Hinklistan</h1>
+<h1>Bucketlist</h1>
 <article>
-    <h2>Eller bucketlist, som det också heter</h2>
+    <h2>Beskrivning och intryck</h2>
     <section class="indexText">
         <p>
             Syftet bakom denna webbplats är att skapa en s.k Bucketlist, lagra dett i en SQL-databas med CRUD-möjligheter och sedan skriva ut databasen i html/php.
