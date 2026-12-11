@@ -1,4 +1,5 @@
-<?php include("includes/config.php")
+<?php 
+require_once __DIR__ . "/config.php";
 ?>
 
 <form action="index.php" method="post">
