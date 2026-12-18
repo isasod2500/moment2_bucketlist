@@ -25,6 +25,22 @@ class Item
         }
     }
 
+    public function getItems(): array
+    {
+        $sql = "SELECT * FROM items";
+        $result = $this->db->query($sql);
+
+        return $result->fetch_all($result, MYSQLI_ASSOC);
+    }
+
+    public function getItemById(int $id): array
+    {
+        $id = intval($id);
+        $sql = "SELECT * FROM items WHERE id=$id";
+        $result = mysqli_query($this->db, $sql);
+        return $result->fetch_assoc();
+    }
+
     public function addItem(
         string $name,
         string $description,
@@ -36,7 +52,7 @@ class Item
         if (!$this->setDesc($description)) return false;
         if (!$this->setPrio($priority)) return false;
         if (!$this->setType($type)) return false;
-
+        //parametiserad query
         $sql = "INSERT INTO items
             (name, description, priority, type)
             VALUES (?, ?, ?, ?)";
@@ -46,7 +62,7 @@ class Item
         if (!$stmt) {
             return false;
         }
-
+        //format "ssis" -> string string int string
         $stmt->bind_param(
             "ssis",
             $this->name,
@@ -60,7 +76,7 @@ class Item
 
     public function setName(string $name): bool
     {
-        if (trim($name) !== "") {
+        if (strlen(trim($name)) > 3) {
             $this->name = $name;
             return true;
         } else {
@@ -98,5 +114,13 @@ class Item
         } else {
             return false;
         }
+    }
+
+    public function deleteItem(int $id): bool {
+        $id = intval($id);
+
+        $sql = "DELETE FROM items WHERE id=$id;";
+
+        return mysqli_query($this->db, $sql);
     }
 }
