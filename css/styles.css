@@ -220,6 +220,17 @@ main article {
     background-color: #555;
 }
 
+.aiArticle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.aiText {
+    max-width: 65ch;
+}
+
 
 #footer {
     display: flex;
