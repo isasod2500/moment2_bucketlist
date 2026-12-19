@@ -76,6 +76,10 @@ main article {
     max-width: 650px;
 }
 
+.itemDesc {
+    text-align: center;
+}
+
 
 .bucketlist-form {
     max-width: 600px;
@@ -137,6 +141,83 @@ main article {
 
 .bucketlist-form button:hover {
     background-color: #006060;
+}
+
+.item-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.item-actions button,
+.item-actions a {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Radera */
+.deleteBtn {
+    background-color: #c0392b;
+}
+
+.deleteBtn:hover {
+    background-color: #922b21;
+}
+
+/* Redigera */
+.editBtn {
+    background-color: #2471a3;
+}
+
+.editBtn:hover {
+    background-color: #1a5276;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-actions button,
+.cancelBtn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.form-actions button {
+    background-color: teal;
+    color: white;
+}
+
+.form-actions button:hover {
+    background-color: #006060;
+}
+
+.cancelBtn {
+    background-color: #777;
+    color: white;
+}
+
+.cancelBtn:hover {
+    background-color: #555;
 }
 
 

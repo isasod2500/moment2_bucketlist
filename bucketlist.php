@@ -19,7 +19,7 @@ $item = new Item();
 if (isset($_POST['delete'], $_POST['id'])) {
     $id = intval($_POST['id']);
 
-    if($item->deleteItem($id)) {
+    if ($item->deleteItem($id)) {
         echo "<p class='success'> Mål borttaget </p>";
     } else {
         echo "<p class='error'> Fel vid borttagning av mål </p>";
@@ -72,22 +72,32 @@ if (isset($_POST["name"])) {
 }
 ?>
 <?php include("includes/form.php"); ?>
+<h2>Mina mål</h2>
 <?php if ($result->num_rows > 0): ?>
     <?php while ($item = $result->fetch_assoc()): ?>
         <article class="bucketlistItem">
-            <h4>Titel: <?= htmlspecialchars($item['name']) ?></h4>
-            <p>Beskrivning: <?= htmlspecialchars($item['description']) ?></p>
-            <p>Prioritet (1-5): <?= htmlspecialchars($item['priority']) ?></p>
-            <p>Kategori: <?= htmlspecialchars($item['type']) ?></p>
-            <form action="bucketlist.php" method="post">
-                <input
-                    type="hidden"
-                    name="id"
-                    value="<?= (int)$item['id'] ?>">
+            <h4 class="itemTitle">Titel: <?= htmlspecialchars($item['name']) ?></h4>
+            <p class="itemDesc">Beskrivning: <?= htmlspecialchars($item['description']) ?></p>
+            <p class="itemPrio">Prioritet (1-5): <?= htmlspecialchars($item['priority']) ?></p>
+            <p class="itemCtgry">Kategori: <?= htmlspecialchars($item['type']) ?></p>
+            <div class="item-actions">
 
-                <button type="submit" name="delete" value="1" class="deleteBtn">Radera</button>
-            </form>
+                <a class="editBtn"
+                    href="edit.php?id=<?= (int)$item['id'] ?>">
+                    Redigera
+                </a>
 
+                <form action="bucketlist.php" method="post">
+                    <input type="hidden" name="id"
+                        value="<?= (int)$item['id'] ?>">
+
+                    <button type="submit" name="delete" value="1"
+                        class="deleteBtn">
+                        Radera
+                    </button>
+                </form>
+
+            </div>
         </article>
     <?php endwhile; ?>
 
