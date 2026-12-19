@@ -74,6 +74,41 @@ class Item
         return $stmt->execute();
     }
 
+    public function updateItem(
+        int $id,
+        string $name,
+        string $description,
+        int $priority,
+        string $type
+    ): bool {
+
+        if (!$this->setName($name)) return false;
+        if (!$this->setDesc($description)) return false;
+        if (!$this->setPrio($priority)) return false;
+        if (!$this->setType($type)) return false;
+
+        $sql = "UPDATE items
+            SET name = ?, description = ?, priority = ?, type = ?
+            WHERE id = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param(
+            "ssisi",
+            $this->name,
+            $this->description,
+            $this->priority,
+            $this->type,
+            $id
+        );
+
+        return $stmt->execute();
+    }
+
     public function setName(string $name): bool
     {
         if (strlen(trim($name)) > 3) {
@@ -116,11 +151,18 @@ class Item
         }
     }
 
-    public function deleteItem(int $id): bool {
-        $id = intval($id);
+    public function deleteItem(int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            "DELETE FROM items WHERE id = ?"
+        );
 
-        $sql = "DELETE FROM items WHERE id=$id;";
+        if (!$stmt) {
+            return false;
+        }
 
-        return mysqli_query($this->db, $sql);
+        $stmt->bind_param("i", $id);
+
+        return $stmt->execute();
     }
 }
