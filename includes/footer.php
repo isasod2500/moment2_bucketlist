@@ -1,9 +1,9 @@
 </main>
 <footer id="footer">
-    <div id="toTopWrapper">
-        <a href="#"><img src="../helloworld/css/toTop.svg"></a>
-        <p>Tillbaka till toppen</p>
-    </div>
+    <a href="#" id="toTop">
+        <img src="../helloworld/css/toTop.svg" alt="">
+        <span>Tillbaka till toppen</span>
+    </a>
 </footer>
 </body>
 

@@ -1,10 +1,10 @@
 <?php
-include("includes/config.php");
+require_once __DIR__ . "/config.php";
 
 $pages = array(
     "index.php" => "Start",
-    "ai.php" => "Om oss",
-    "bucketlist.php" => "Kontakt"
+    "bucketlist.php" => "Bucketlist",
+    "ai.php" => "AI",
 );
 
 
