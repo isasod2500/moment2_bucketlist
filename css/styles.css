@@ -65,6 +65,11 @@ main article {
     background-color: #119DA4;
 }
 
+.emptyList {
+    font-size: 24px;
+    font-weight: bold;
+}
+
 .bucketlistItem {
     background-color: #119DA4;
     display: flex;

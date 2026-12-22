@@ -3,7 +3,12 @@ $title = "Bucketlist";
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/mainmenu.php';
 
-$db = new mysqli("localhost", "bucketlistdb", "bucketlist", "bucketlistdb") or die("Fel vid anslutning");
+$db = new mysqli(
+    DBHOST,
+    DBUSER,
+    DBPASS,
+    DBDATABASE
+) or die("Fel vid anslutning");
 
 $sql = "SELECT * FROM items";
 
@@ -102,7 +107,7 @@ if (isset($_POST["name"])) {
     <?php endwhile; ?>
 
 <?php else: ?>
-    <p>Det finns inga objekt i hinklistan ännu.</p>
+    <p class="emptyList">Din bucketlist är tom!</p>
 <?php endif; ?>
 
 
