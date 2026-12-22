@@ -33,7 +33,7 @@ $randomItem = $result->fetch_assoc();
             <p>Kategori: <?= htmlspecialchars($randomItem['type']) ?></p>
         </article>
     <?php else: ?>
-        <p>Det finns inga objekt i hinklistan ännu.</p>
+       <p class="emptyList">Din bucketlist är tom!</p>
     <?php endif; ?>
     <section class="indexText">
         <p>Detta är första gången jag använt mig av PHP. Jag har sedan tidigare hört talats om det men aldrig egentligen förstått vad det är. Ironiskt nog fick man ju höra mycket om det bara häromveckan på grund av säkerhetsluckan som hittades.</p>
